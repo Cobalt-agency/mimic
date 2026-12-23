@@ -6,7 +6,7 @@ Give it a file (APK, EXE, JAR, AppImage, extension, web app...) or just a softwa
 
 ## What makes it different
 
-- **Clean-room by design.** A "Lab / Workshop" firewall keeps the original's code and assets out of the clone. The only bridge is a plain-language blueprint.
+- **Clean-room workflow.** A "Lab / Workshop" firewall keeps the original's code and assets out of the clone. The only bridge is a plain-language blueprint, and the builder starts in a fresh context when the agent supports it.
 - **Built-in triage.** `scripts/triage.py` is a read-only, standard-library Python fingerprinter: real file type, framework, native libs, permissions, network hosts, packer hints, and secret *findings* (values are never printed). It runs on a phone.
 - **Two input modes.** File analysis for APK/EXE/JAR/etc., or deep research mode when you only know the name.
 - **Resumable.** A `STATE.md` log lets an agent pick up exactly where it stopped after a crash or timeout.

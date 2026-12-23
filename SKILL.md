@@ -19,7 +19,7 @@ Two rooms, one door.
 - **Workshop** (`mimic-work/build/`): where the clone lives. Every line is written fresh from `BLUEPRINT.md`.
 - **The door:** nothing crosses from Lab to Workshop except through `BLUEPRINT.md`. The blueprint describes *behavior* in plain language. It never contains pasted code, copied assets, original strings meant for reuse, or secrets.
 
-When you start FORGE, stop reading the Lab. Build from the blueprint only.
+FORGE runs in a fresh context that has never seen the Lab (see Phase 5).
 
 ### Do
 - Reimplement behavior, flows and UX in your own structure, naming and visual design.
@@ -77,6 +77,7 @@ Then size the job (section 3), state a 3-line plan, and go. Do not wait for appr
 Run the bundled fingerprinter. It is read-only, standard-library Python, and works on a phone:
 
 ```bash
+mkdir -p mimic-work/lab
 python3 <skill_dir>/scripts/triage.py <target> > mimic-work/lab/TRIAGE.md
 ```
 
@@ -111,7 +112,7 @@ Write `mimic-work/BLUEPRINT.md` using `references/blueprint-template.md`. Rules:
 Show the user a short summary (features, stack, what's left out). Ask for approval only if the blueprint contains a big decision they did not already make.
 
 ### Phase 5: FORGE
-Close the Lab. Build from the blueprint only.
+The builder must not have seen the Lab. Hand FORGE to a subagent or a new session whose only inputs are `BLUEPRINT.md` and `STATE.md`, and tell it not to open `mimic-work/lab/`. Both sides read `STATE.md`, so keep original code, strings and names out of it. If your environment has neither subagents nor new sessions, build from the blueprint only and tell the user, in the README too, that this was not a strict clean room.
 
 1. **Skeleton:** init project, build tooling, run script. It must build and launch an empty screen before anything else.
 2. **Thin slice:** the single most important flow, end to end, ugly if needed. A working slice beats a polished fragment.
@@ -142,7 +143,13 @@ Not done until there is evidence.
 - Walk every P0 flow and mark it in `PARITY.md` (pass / partial / fail, with how you checked).
 - Run tests and lint that exist. Add tests for core logic and the data layer.
 - **Contamination sweep:** grep the workshop for the original package/company name, original strings flagged in the blueprint as not-to-reuse, and any file whose hash appears in `mimic-work/lab/`. Remove hits.
-- **Secret sweep:** nothing key-shaped in the repo or git history.
+- **Secret sweep:** run triage on the build and on its git history. Neither report may have a SECRET FINDINGS section:
+  ```bash
+  python3 <skill_dir>/scripts/triage.py mimic-work/build
+  git -C mimic-work/build log -p --all > mimic-work/lab/history.txt
+  python3 <skill_dir>/scripts/triage.py mimic-work/lab/history.txt
+  ```
+  The script only matches known key formats. Read its `files_not_scanned` and `partial_scan` lines and check those, plus config and `.env` files, by hand.
 
 ### Phase 7: SHIP
 Deliver the repo with `README.md`, `BLUEPRINT.md`, `PARITY.md` and a `LICENSE` chosen with the user. The README states it is an independent reimplementation, not affiliated with or endorsed by the original. Then send the final message (section 7).
