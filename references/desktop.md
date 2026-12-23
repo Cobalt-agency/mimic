@@ -18,7 +18,7 @@ Run `scripts/triage.py` first. Its `Runtime hints`, `Imports`, `Signatures` and 
 
 | Runtime | Signal | Readability | Approach |
 |---|---|---|---|
-| **Electron** | `resources/app.asar`, CEF/Chromium imports | High | `npx asar extract app.asar out/`. The JS *is* the behavior: screens, state, IPC, API calls |
+| **Electron** | `resources/app.asar`, CEF/Chromium imports | High | `npx @electron/asar extract app.asar out/`. The JS *is* the behavior: screens, state, IPC, API calls |
 | **.NET** | `mscoree.dll`, CLR header | High | `ilspycmd` or `monodis` for structure. Summarize classes and flows, do not copy |
 | **Java / JAR** | `META-INF/MANIFEST.MF`, `jvm.dll` | High | Read manifest for `Main-Class`; cfr/fernflower/jadx for structure |
 | **Python bundle** | PyInstaller / py2exe signature | Medium | Identify and describe behavior from resources/strings; rebuild from behavior |
